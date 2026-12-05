@@ -28,3 +28,6 @@ function importJson(event){const file=event.target.files[0];if(!file)return;cons
 function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 function escapeHtml(value){return String(value??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 function escapeAttr(value){return escapeHtml(value).replace(/"/g,"&quot;")}
+
+
+window.cloudWorkspace={read(){return structuredClone(state)},load(saved){if(!saved||!Array.isArray(saved.needs)||!Array.isArray(saved.responses)||!Array.isArray(saved.relations))throw Error('Invalid QFD');state={project:{...projectDefaults,...saved.project},needs:saved.needs,responses:saved.responses,relations:saved.relations};syncProject();render();persist()}};
